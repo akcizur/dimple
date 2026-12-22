@@ -73,7 +73,7 @@ Globální stylesheet `public/styles.css` se načítá z HTML shellu; není impo
 
 `usePreferences()` vlastní:
 - `theme`
-- `viewMode`
+- `viewMode` (legacy interní hodnota, pevně nastavena na list)
 
 Odvozené hodnoty:
 - `selectedPost` — dohledání postu podle ID
@@ -87,7 +87,7 @@ Storage keys:
 - `dimple-theme`
 - `dimple-view`
 
-Theme se inicializuje z validní hodnoty localStorage, jinak z `prefers-color-scheme`, s fallbackem na light. View mode se načítá pouze tehdy, pokud odpovídá klíči v `VIEW_MODES`; fallback je list.
+Theme se inicializuje z validní hodnoty localStorage, jinak z `prefers-color-scheme`, s fallbackem na light. View mode je pevně nastaven na list; staré hodnoty Grid/Magazine/Compact se ignorují.
 
 Zápis do localStorage probíhá v efektu hooku po změně preferences.
 
@@ -111,10 +111,7 @@ Dataset je statický v `src/data/posts.ts` a obsahuje šest položek. Neobsahuje
 ## 8. View modes
 
 `src/config/viewModes.ts` definuje pořadí:
-1. list
-2. grid
-3. magazine
-4. compact
+1. list (jediný aktivní režim)
 
 Konfigurace poskytuje ikonu, label, wrapper class a className karty. `App.tsx` nyní používá `VIEW_MODES[viewMode].containerClass` přímo na wrapperu seznamu; wrapper a prezentační režim karty tak sdílejí stejný zdroj konfigurace.
 
@@ -151,8 +148,8 @@ Jediný globální stylesheet je `public/styles.css`. Obsahuje:
 - base styles,
 - header a search panel,
 - hero a post listing,
-- čtyři layouty,
-- newsletter a footer,
+- jeden editorial list,
+- footer,
 - detail článku,
 - responsive pravidla.
 
