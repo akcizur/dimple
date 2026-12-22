@@ -2569,3 +2569,105 @@ html {
     animation-duration: .01ms !important;
   }
 }
+
+
+/* Dimple editorial simplification */
+.hero {
+  margin-bottom: 48px;
+}
+
+.hero-title {
+  max-width: 620px;
+  font-size: clamp(36px, 7vw, 64px);
+  letter-spacing: -.055em;
+  line-height: .98;
+}
+
+.hero-copy {
+  max-width: 420px;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.posts-heading {
+  margin-bottom: 28px;
+}
+
+.posts-list {
+  gap: 30px;
+}
+
+.post-list {
+  padding-bottom: 2px;
+}
+
+.post-list h4 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.post-list p {
+  max-width: 620px;
+  margin-bottom: 12px;
+}
+
+.post-meta {
+  justify-content: flex-start;
+  gap: 12px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 10px;
+}
+
+.post-meta span:first-child {
+  color: var(--text-soft);
+}
+
+.nav-panel {
+  left: 50%;
+  right: auto;
+  width: min(100% - 32px, 720px);
+  transform: translateX(-50%);
+  border-radius: 0 0 20px 20px;
+}
+
+.nav-search {
+  min-height: 46px;
+}
+
+.back-link {
+  min-height: 36px;
+  padding: 0 14px 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.back-link:hover {
+  border-color: var(--border-strong);
+  transform: translateX(-2px);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    margin-bottom: 38px;
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 11vw, 52px);
+  }
+
+  .posts-list {
+    gap: 26px;
+  }
+
+  .post-list h4 {
+    font-size: 17px;
+  }
+
+  .nav-panel {
+    width: calc(100% - 24px);
+  }
+}
