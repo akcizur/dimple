@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { VIEW_MODES, type ViewMode } from '../config/viewModes'
+import type { ViewMode } from '../config/viewModes'
 
 export type Theme = 'light' | 'dark'
 
@@ -32,11 +32,9 @@ function getInitialPreferences(): Preferences {
   }
 
   let savedTheme: string | null = null
-  let savedViewMode: string | null = null
 
   try {
     savedTheme = window.localStorage.getItem(STORAGE_KEYS.theme)
-    savedViewMode = window.localStorage.getItem(STORAGE_KEYS.viewMode)
   } catch {
     // Preferences remain usable for this session when storage is unavailable.
   }
@@ -48,10 +46,8 @@ function getInitialPreferences(): Preferences {
         ? 'dark'
         : 'light'
 
-  const viewMode: ViewMode =
-    savedViewMode && savedViewMode in VIEW_MODES
-      ? savedViewMode as ViewMode
-      : 'list'
+  // Dimple now uses one editorial list. Ignore legacy layout preferences.
+  const viewMode: ViewMode = 'list'
 
   applyTheme(theme)
   return { theme, viewMode }
