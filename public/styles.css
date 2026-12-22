@@ -2626,10 +2626,11 @@ html {
 }
 
 .nav-panel {
-  left: 50%;
-  right: auto;
+  left: 0;
+  right: 0;
   width: min(100% - 32px, 720px);
-  transform: translateX(-50%);
+  margin-inline: auto;
+  transform: none;
   border-radius: 0 0 20px 20px;
 }
 
