@@ -234,7 +234,18 @@ Nezahušťuj layout pouze kvůli využití prostoru.
 
 ---
 
-## 10. Radius and control geometry
+## 10. Primary navigation and content
+
+Hlavní obrazovka má jeden primární způsob čtení: editorial seznam článků. Nepřidávej přepínače layoutu, karty ani ovládací prvky, pokud neřeší konkrétní uživatelský problém.
+
+Navigace obsahuje pouze:
+- značku Dimple,
+- kruhové přepnutí motivu,
+- kruhové vyhledávání.
+
+Detail článku musí mít jednoznačný návrat do seznamu. Search má být rychle dostupný, klávesnicí ovladatelný a nesmí posouvat obsah při otevření.
+
+## 11. Radius and control geometry
 
 There are only two allowed shapes for interactive controls:
 
