@@ -285,7 +285,7 @@ export default function App() {
         // browser Back button does not reopen the same article.
         const currentState = window.history.state ?? {}
         window.history.replaceState(
-          { ...currentState, __kaapHistoryIndex: historyIndexRef.current },
+          { ...currentState, __dimpleHistoryIndex: historyIndexRef.current },
           '',
           destination.pathname + destination.search + destination.hash,
         )
@@ -299,8 +299,8 @@ export default function App() {
     window.history.replaceState(
       {
         ...currentState,
-        __kaapHistoryIndex: historyIndexRef.current,
-        __kaapScrollY: window.scrollY,
+        __dimpleHistoryIndex: historyIndexRef.current,
+        __dimpleScrollY: window.scrollY,
       },
       '',
       window.location.href,
@@ -308,7 +308,7 @@ export default function App() {
 
     const nextHistoryIndex = historyIndexRef.current + 1
     window.history.pushState(
-      { ...currentState, __kaapHistoryIndex: nextHistoryIndex, __kaapScrollY: 0 },
+      { ...currentState, __dimpleHistoryIndex: nextHistoryIndex, __dimpleScrollY: 0 },
       '',
       destination.pathname + destination.search + destination.hash,
     )
@@ -493,29 +493,29 @@ export default function App() {
     // Store a monotonic index in each app-managed history entry so Back and
     // Forward can animate in opposite directions.
     const currentState = window.history.state ?? {}
-    const currentIndex = Number.isInteger(currentState.__kaapHistoryIndex)
-      ? currentState.__kaapHistoryIndex as number
+    const currentIndex = Number.isInteger(currentState.__dimpleHistoryIndex)
+      ? currentState.__dimpleHistoryIndex as number
       : 0
 
     historyIndexRef.current = currentIndex
     window.history.replaceState(
-      { ...currentState, __kaapHistoryIndex: currentIndex, __kaapScrollY: window.scrollY },
+      { ...currentState, __dimpleHistoryIndex: currentIndex, __dimpleScrollY: window.scrollY },
       '',
       window.location.href,
     )
 
     const syncPost = (event: PopStateEvent) => {
       historyBackPendingRef.current = false
-      const nextIndex = Number.isInteger(event.state?.__kaapHistoryIndex)
-        ? event.state.__kaapHistoryIndex as number
+      const nextIndex = Number.isInteger(event.state?.__dimpleHistoryIndex)
+        ? event.state.__dimpleHistoryIndex as number
         : historyIndexRef.current - 1
       const direction = nextIndex < historyIndexRef.current ? 'back' : 'forward'
 
       historyIndexRef.current = nextIndex
       const value = new URLSearchParams(window.location.search).get('post')
       const id = value ? Number(value) : NaN
-      const restoreScrollY = Number.isFinite(event.state?.__kaapScrollY)
-        ? Math.max(0, Number(event.state.__kaapScrollY))
+      const restoreScrollY = Number.isFinite(event.state?.__dimpleScrollY)
+        ? Math.max(0, Number(event.state.__dimpleScrollY))
         : 0
       void transitionToPost(Number.isInteger(id) && id > 0 ? id : null, direction, restoreScrollY)
     }
@@ -826,7 +826,7 @@ export default function App() {
 
             <a
               className="footer-icon-link" data-glow="true"
-              href="https://github.com/akcizur/kaap"
+              href="https://github.com/akcizur/dimple"
               target="_blank"
               rel="noreferrer"
               title="GitHub"
