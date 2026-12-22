@@ -2,12 +2,12 @@
 
 ## 1. Účel
 
-Technická mapa aktuální implementace Dimple / KAAP. Popisuje existující soubory a skutečné datové toky; neplánované komponenty se zde neuvádějí jako hotové.
+Technická mapa aktuální implementace Dimple. Popisuje existující soubory a skutečné datové toky; neplánované komponenty se zde neuvádějí jako hotové.
 
 ## 2. Root tree
 
 ```text
-kaap/
+dimple/
 ├── .github/workflows/deploy-pages.yml
 ├── public/
 │   ├── .nojekyll
@@ -133,7 +133,7 @@ Query se trimuje a převádí na lowercase. Neprohledává full text článku, p
 Detail používá query parametr:
 
 ```text
-/kaap/?post=1
+/dimple/?post=1
 ```
 
 Při inicializaci aplikace se ID načte z `window.location.search`. Karty jsou běžné anchor odkazy a back link vede na listing. `App.tsx` poslouchá `popstate` a při browser history změně synchronizuje vybrané ID.
