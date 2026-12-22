@@ -324,14 +324,13 @@ export default function App() {
     : undefined
 
   const filteredPosts = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase()
+    const normalize = (value: string) =>
+      value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase()
+    const query = normalize(searchQuery.trim())
     if (!query) return posts
 
     return posts.filter(post =>
-      [post.title, post.excerpt, post.category, post.date]
-        .join(' ')
-        .toLowerCase()
-        .includes(query),
+      normalize([post.title, post.excerpt, post.category, post.date].join(' ')).includes(query),
     )
   }, [searchQuery])
 
@@ -647,24 +646,7 @@ export default function App() {
           <span className="brand soft-emboss soft-emboss--header">Dimple</span>
 
           <nav className="header-actions" aria-label="Site controls">
-            {!selectedPost && (
-            <button
-              type="button"
-              className="nav-button"
-              data-glow="true"
-              onClick={handleLayoutToggle}
-              title={`Layout: ${VIEW_MODES[viewMode].label}`}
-              aria-label={`Change layout. Current: ${VIEW_MODES[viewMode].label}`}
-            >
-              <span ref={layoutIconRef} key={viewMode} className="nav-icon-swap nav-icon-swap--layout-next" aria-hidden="true">
-                {(() => {
-                  const ViewIcon = VIEW_MODES[viewMode].icon
-                  return <ViewIcon className="ui-icon" size={15} strokeWidth={2} />
-                })()}
-              </span>
-            </button>
 
-            )}
 
             <button
               type="button"
@@ -719,7 +701,7 @@ export default function App() {
                 type="search"
                 value={searchQuery}
                 onChange={(event: ChangeEvent<HTMLInputElement>) => setSearchQuery(event.target.value)}
-                placeholder="Search posts by title, category, or date..."
+                placeholder="Search articles…"
                 aria-label="Search posts"
                 tabIndex={searchOpen ? 0 : -1}
               />
@@ -748,12 +730,11 @@ export default function App() {
         <main className="main-content">
           <section className="hero">
             <h1 className="hero-title soft-emboss soft-emboss--canvas" data-transition-item="hero-title">
-              Writing about craft,<br />ideas, and the work.
+              Ideas worth keeping.
             </h1>
             <p className="hero-copy" data-transition-item="hero-copy">
-              Dimple is an independent blog about writing, thinking, and building things worth reading. Published weekly.
+              Notes on writing, thinking, and building things worth reading.
             </p>
-            <code className="site-chip" data-transition-item="site-chip">dimple.blog</code>
           </section>
 
           <div className="posts-heading" data-transition-item="posts-heading">
@@ -785,12 +766,6 @@ export default function App() {
             </div>
           )}
 
-          <section className="newsletter" data-transition-item="newsletter">
-            <div className="newsletter-copy">
-              <h3 className="soft-emboss soft-emboss--glass">Get it in your inbox</h3>
-              <p>Email subscriptions are not connected yet. This section will be activated when a real mailing service is configured.</p>
-            </div>
-          </section>
         </main>
       )}
         </div>
