@@ -62,7 +62,8 @@ Aktuální stav dokumentace odpovídá implementaci ověřené 22. prosince 2026
 
 Poslední relevantní změny:
 
-- Layout / Theme / Search jsou přímé navbar controls,
+- Theme a Search jsou přímé navbar controls,
+- hlavní listing používá jeden jednoduchý editorial seznam článků,
 - Web / Mail / GitHub jsou ve footeru,
 - odstraněn Settings menu,
 - odstraněn subnavbar,
@@ -212,7 +213,7 @@ Vlastní zejména:
 
 Preferences:
 - theme,
-- viewMode.
+- viewMode (kompatibilní interní hodnota, nyní vždy list).
 
 ### Derived state
 
@@ -227,7 +228,6 @@ Preferences:
 
 ### Event behavior
 
-- přepnutí Layout,
 - přepnutí Theme,
 - otevření Search overlay,
 - layout, theme a search controls.
@@ -370,17 +370,12 @@ Navbar je bez Settings menu a bez subnavbaru.
 
 Hlavní řádek obsahuje:
 
-- Layout button,
 - Theme button,
 - Search button.
 
-### Layout
+### Listing
 
-Jeden kruhový button. Kliknutím se cyklicky mění:
-
-List → Grid → Magazine → Compact → List
-
-Button zobrazuje pouze ikonu aktuálního layoutu.
+Hlavní rozhraní používá jediný editorial seznam. Staré preference Grid/Magazine/Compact se ignorují a automaticky se zobrazí List. Tím se odstranila volba, která zbytečně komplikovala první orientaci.
 
 ### Theme
 
@@ -405,7 +400,7 @@ src/hooks/usePreferences.ts
 Aktuálně persistuje:
 
 - theme,
-- viewMode.
+- viewMode (interně pevně nastaveno na list).
 
 Storage keys:
 
