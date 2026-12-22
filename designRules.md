@@ -2,7 +2,7 @@
 
 ## 1. Role dokumentu
 
-Toto je vizuální pravidlovník pro Dimple / KAAP.
+Toto je vizuální pravidlovník pro Dimple.
 
 Designový základ:
 
